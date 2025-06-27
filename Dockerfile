@@ -54,7 +54,8 @@ RUN ollama serve & \
     pkill ollama
 
 # Instalar los programas necesarios
-
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    iputils-ping
 
 # Configuracion de la aplicación
 ENV TERM xterm
