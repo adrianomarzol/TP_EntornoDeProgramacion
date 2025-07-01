@@ -32,7 +32,7 @@ IMAGENES=$(jq -r --arg e "$ETIQUETA" '.[$e][]' "etiquetas.json")
 for IMAGEN in $IMAGENES; do
   if [[ -f $IMAGEN ]]; then
     echo "MOstrando: $IMAGEN"
-    jp2a --width 80 "$IMAGEN"
+    jp2a --width=80 "$IMAGEN"
   else
     echo "No existe la imagen: $IMAGEN"
   fi
