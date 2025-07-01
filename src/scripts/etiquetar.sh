@@ -8,8 +8,9 @@
 # Usar el comando `jq` para manipular los archivos JSON.
 # Asegúrese de devolver un valor de salida acorde a la situación.
 
-# Crear el archivo de etiquetas.
+# Crear los archivos de etiquetas y descripciones.
 echo "{}" > etiquetas.json
+echo "{}" > imagenes.json
 
 # Recorrer las imágenes del directorio de imagenes.
 for IMAGEN in *.jpg; do
@@ -40,5 +41,16 @@ for IMAGEN in *.jpg; do
       mv tmp "etiquetas.json"
     fi
   done
+  echo "Describiendo la imagen: $IMAGEN"
+
+  # Obtener la descripción de cada imagen utilizando ollama moondream.
+  DESCRIPCION=$(ollama run moondream "{'content': 'Describe me this image', 'images': '$IMAGEN'}" | \
+  sed 's/"/\\"/g')
+
+  # Agregar las imágenes con su descripción a imagenes.json.
+  jq --arg IMAGEN "$IMAGEN" --arg DESCRIPCION "$DESCRIPCION" '. + {($IMAGEN): $DESCRIPCION}' "imagenes.json" > \
+  tmp && mv tmp "imagenes.json"
 done
 
+echo "Etiquetas guardadas en: etiquetas.json"
+echo "Descripciones guardadas en: imagenes.json"
