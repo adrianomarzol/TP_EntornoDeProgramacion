@@ -1,0 +1,35 @@
+{
+  "dog": [
+    "375a650373d0f6bc68e3e31d383b23d3bfb451129d27bcab9053fd0cfb23ce85.jpg"
+  ],
+  "no_detections": [
+    "3a3e648182c3332aa482a99a702d4388f94f79313d797f451cf59b39d80ee801.jpg",
+    "d046fe89912ad238e124041960f1e41259ddfa16cd0945c702c286b54b8cce2c.jpg"
+  ],
+  "cats": [
+    "3d4cb552bf2664dffe563d31571be927a1e47fb3cf1ce1bb7f184844c4d19a49.jpg"
+  ],
+  "person": [
+    "4aa2c177a7b2bc04ae686f2fea946be168beb9ed2c0061bd50794b624490f1ec.jpg",
+    "8f25f5e7b5497eaee683b0f53e33a5d4ce158ce60e9ed76b43d1ef5b65406d0e.jpg",
+    "c1da45417742f9de0b118ff02e7657e85d66c19ed3f8287b634466c8277c740a.jpg"
+  ],
+  "cup": [
+    "4aa2c177a7b2bc04ae686f2fea946be168beb9ed2c0061bd50794b624490f1ec.jpg"
+  ],
+  "dining": [
+    "4aa2c177a7b2bc04ae686f2fea946be168beb9ed2c0061bd50794b624490f1ec.jpg"
+  ],
+  "laptop": [
+    "4aa2c177a7b2bc04ae686f2fea946be168beb9ed2c0061bd50794b624490f1ec.jpg"
+  ],
+  "book": [
+    "4aa2c177a7b2bc04ae686f2fea946be168beb9ed2c0061bd50794b624490f1ec.jpg"
+  ],
+  "clock": [
+    "65a3f636e9a58cc2f658199bd1f731d9583b2fa183074f2e83aa3b3bb376a960.jpg"
+  ],
+  "sports": [
+    "941b3d562238e25c3e65ca8c2483c9c8ec3ba2040d9a772eb59136b0daec112b.jpg"
+  ]
+}
