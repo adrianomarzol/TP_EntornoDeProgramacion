@@ -15,7 +15,7 @@ URL="https://image.pollinations.ai/prompt/a%20photo%20of%20a%20$1?seed=$SEED"
 NOMBRE_PROV="imagen_$(date +%Y%m%d_%H%M%S).jpg"
 
 # Descargar la imagen.
-wget -q -O "NOMBRE_PROV" "$URL"
+wget -q -O "$NOMBRE_PROV" "$URL"
 
 echo "Descargando imagen..."
 
@@ -24,7 +24,7 @@ if [[ $? -eq 0 ]]; then
   echo "Imagen descargada exitosamente."
   
   # Modificar nombre a suma de verificación de la imagen.
-  SUMA=$(sha256sum "NOMBRE_PROV" | awk '{print $1}')
+  SUMA=$(sha256sum "$NOMBRE_PROV" | awk '{print $1}')
   NOMBRE_DEF="$SUMA.jpg"
 
   # Guardar la imagen con la suma de verificación como nombre.
