@@ -45,7 +45,7 @@ for IMAGEN in *.jpg; do
 
   # Obtener la descripción de cada imagen utilizando ollama moondream.
   DESCRIPCION=$(ollama run moondream "{'content': 'Describe me this image', 'images': '$IMAGEN'}" | \
-  sed 's/"/\\"/g' | tr "\n" "")
+  sed 's/"/\\"/g')
 
   # Agregar las imágenes con su descripción a imagenes.json.
   jq --arg IMAGEN "$IMAGEN" --arg DESCRIPCION "$DESCRIPCION" '. + {($IMAGEN): $DESCRIPCION}' "imagenes.json" > \
