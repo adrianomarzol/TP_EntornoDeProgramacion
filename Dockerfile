@@ -55,7 +55,8 @@ RUN ollama serve & \
 
 # Instalar los programas necesarios
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    iputils-ping
+    iputils-ping \
+    jq
 
 # Configuracion de la aplicación
 ENV TERM xterm
