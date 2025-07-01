@@ -41,7 +41,7 @@ docker build -t entorno .
 
 Luego puede ejecutarse el contenedor con el siguiente comando:
 ```bash
-docker run -it entorno
+docker run -it -v $(pwd)/imagenes:/imagenes entorno
 ```
 
 Tambien puede correrse el programa fuera del contenedor:
