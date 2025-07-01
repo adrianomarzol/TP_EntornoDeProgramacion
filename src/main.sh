@@ -10,6 +10,7 @@ PS3="Elija una opción: "
 select OPCION in "Descargar imágenes."      \
                  "Etiquetar imágenes."      \
                  "Mostrar imágenes."        \
+                 "Informacion del directorio imagenes." \
                  "Informacion del sistema." \
                  "Salir."
 do
@@ -17,8 +18,9 @@ do
         1) (cd $IMAGESDIR && $SOURCEDIR/menu/descargar.sh) ;;
         2) (cd $IMAGESDIR && $SOURCEDIR/scripts/etiquetar.sh) ;;
         3) (cd $IMAGESDIR && $SOURCEDIR/scripts/mostrar.sh) ;;
-        4) $SOURCEDIR/menu/info.sh ;;
-        5) exit 0 ;;
+        4) (cd $IMAGESDIR && $SOURCEDIR/scripts/extra.sh) ;;
+        5) $SOURCEDIR/menu/info.sh ;;
+        6) exit 0 ;;
         *) echo Opción incorrecta.
     esac
 
