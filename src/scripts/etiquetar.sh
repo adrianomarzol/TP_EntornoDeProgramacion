@@ -15,5 +15,22 @@ for IMAGEN in *.jpg; do
 
   ETIQUETAS=$(yolo predict source="$IMAGEN" 2>/dev/null | \
   grep -Eo 'image 1/1 .* [0-9]+ [a-zA-Z]+' | grep -Eo '[0-9]+ [a-zA-Z]+' | grep -Eo '[a-zA-Z]+' | tr '\n' ' ') 
-  echo "$ETIQUETAS"
+
+  if [[ -z $ETIQUETAS ]]; then
+    ETIQUETAS="no_detections"
+  fi
+
+  for ETIQUETA in $ETIQUETAS; do
+    if jq -e --arg e "$ETIQUETA" '.[$e]' "etiquetas.json" 2>/dev/null; then
+      if ! jq --arg e "$ETIQUETA" --arg IMAGEN "$IMAGEN" '.[$e][] | select(. == $IMAGEN)' "etiquetas.json" | \
+      grep -q .; then
+        jq --arg e "$ETIQUETA" --arg IMAGEN "$IMAGEN" '.[$e] += [$IMAGEN]' "etiquetas.json" > tmp && \
+        mv tmp "etiquetas.json"
+      fi
+    else
+      jq --arg e "$ETIQUETA" --arg IMAGEN "$IMAGEN" '. + {($e): [$IMAGEN]}' "etiquetas.json" > tmp && \
+      mv tmp "etiquetas.json"
+    fi
+  done
 done
+
