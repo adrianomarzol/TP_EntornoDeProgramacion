@@ -17,7 +17,7 @@ for IMAGEN in *.jpg; do
   echo "Etiquetando imagen: $IMAGEN"
 
   # Obtener las etiquetas utilizando yolo.
-  ETIQUETAS=$(yolo predict source="$IMAGEN" >/dev/null | \
+  ETIQUETAS=$(yolo predict source="$IMAGEN" 2>/dev/null | \
   grep -Eo 'image 1/1 .* [0-9]+ [a-zA-Z]+' | grep -Eo '[0-9]+ [a-zA-Z]+' | grep -Eo '[a-zA-Z]+' | tr '\n' ' ') 
 
   # Si yolo no detecta etiquetas poner etiqueta no_detections.
