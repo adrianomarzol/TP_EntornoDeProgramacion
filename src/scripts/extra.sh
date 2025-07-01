@@ -11,7 +11,7 @@ if [[ ! -f "etiquetas.json" ]]; then
 fi
 if [[ ! -f "imagenes.json" ]]; then
   echo "No existe el archivo de imagenes.json"
-
+fi
 # Contar la cantidad de imagenes.
 CANTIDAD_IMAGENES=$(jq 'keys | length' "imagenes.json")
 
