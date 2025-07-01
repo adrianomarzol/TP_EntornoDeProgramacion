@@ -14,7 +14,7 @@ fi
 read -p "¿Que etiqueta desea buscar? " ETIQUETA
 
 # Verificar que la etiqueta exista en el archivo etiquetas.json
-if ! jq -e --arg e "$ETIQUETA" '.[$e]' "etiquetas.json" > dev/null;
+if ! jq -e --arg e "$ETIQUETA" '.[$e]' "etiquetas.json" > dev/null; then
   echo "No existe la etiqueta $ETIQUETA en etiquetas.json."
   exit 2
 fi
