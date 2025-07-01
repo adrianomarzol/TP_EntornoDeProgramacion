@@ -53,10 +53,11 @@ RUN ollama serve & \
     ollama pull moondream && \
     pkill ollama
 
-# Instalar los programas necesarios
+# Instalar los programas necesarios para utilizar ping, jq, jp2a.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    iputils-ping \
-    jq
+    iputils-ping \ 
+    jq \
+    jp2a
 
 # Configuracion de la aplicación
 ENV TERM xterm
