@@ -4,4 +4,30 @@
 # Debe preguntarle al usuario que etiqueta desea buscar y mostrar por
 # pantalla todas las imágenes que tengan esa etiqueta, junto con su descripción.
 
-echo Modulo de busqueda no implementado. && exit 1
+# VErificar que el archivo de etiquetas exista.
+if [[ ! -f "etiquetas.json" ]]; then
+  echo "No existe el archivo: etiquetas.json."
+  exit 1
+fi
+
+# Preguntar y guardar la etiqeta buscada.
+read -p "¿Que etiqueta desea buscar? " ETIQUETA
+
+# Verificar que la etiqueta exista en el archivo etiquetas.json
+if ! jq -e --arg e "$ETIQUETA" '.[$e]' "etiquetas.json" > dev/null;
+  echo "No existe la etiqueta $ETIQUETA en etiquetas.json."
+  exit 2
+fi
+
+# Obtener las imagenes con dicha etiqueta.
+IMAGENES=$(jq -r --arg e "$ETIQUETA" '.[$e][]' "etiquetas.json")
+
+# MOstrar las imagenes con jp2a.
+for IMAGEN in $IMAGENES; do
+  if [[ -f $IMAGEN ]]; then
+    echo "MOstrando: $IMAGEN"
+    jp2a --width 80 "$IMAGEN"
+  else
+    echo "No existe la imagen: $IMAGEN"
+  fi
+done
